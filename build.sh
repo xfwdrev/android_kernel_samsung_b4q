@@ -1,6 +1,6 @@
 #!/bin/bash
-KVER="-v1.2"
-RVER="-v1.1"
+KVER="-v1.3"
+RVER="-v1.2"
 
 abort()
 {
@@ -222,7 +222,7 @@ export MKBOOTIMG_EXTRA_ARGS="
 "
 
 # Define toolchain variables
-CLANG_DIR=${ANDROID_BUILD_TOP}/kernel_platform/prebuilts/clang/host/linux-x86/clang-r614150
+CLANG_DIR=${ANDROID_BUILD_TOP}/kernel_platform/prebuilts/clang/host/linux-x86/clang-r639965
 CLANG_VERSION="${CLANG_DIR##*-}"
 
 for config in \
@@ -262,16 +262,16 @@ do
 done
 
 # Check if toolchain exists
-if [ ! -f "$CLANG_DIR/bin/clang-23" ]; then
+if [ ! -f "$CLANG_DIR/bin/clang-24" ]; then
     echo "-----------------------------------------------"
     echo "Toolchain not found! Downloading..."
     echo "-----------------------------------------------"
     rm -rf $CLANG_DIR
     mkdir -p $CLANG_DIR
     pushd $CLANG_DIR > /dev/null
-    curl -LJOk https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/mirror-goog-main-llvm-toolchain-source/clang-r614150.tar.gz
-    tar xf mirror-goog-main-llvm-toolchain-source-clang-r614150.tar.gz
-    rm mirror-goog-main-llvm-toolchain-source-clang-r614150.tar.gz
+    curl -LJOk https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/mirror-goog-main-llvm-toolchain-source/clang-r639965.tar.gz
+    tar xf mirror-goog-main-llvm-toolchain-source-clang-r639965.tar.gz
+    rm mirror-goog-main-llvm-toolchain-source-clang-r639965.tar.gz
     echo "Cleaning up..."
     popd > /dev/null
 fi
